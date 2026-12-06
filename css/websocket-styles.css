@@ -1,0 +1,326 @@
+/* Styles pour le système de chat WebSocket - Compatible avec les styles existants */
+
+/* Styles généraux */
+.loading-spinner {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10000;
+  display: none;
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 5px solid #f3f3f3;
+  border-top: 5px solid #0084ff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+/* Notification */
+.notification {
+  position: fixed;
+  top: 85vh;
+  right: 38%;
+  padding: 15px 20px;
+  background-color: #4caf50;
+  color: white;
+  border-radius: 5px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  opacity: 0;
+  transform: translateY(-20px);
+  transition: opacity 0.3s, transform 0.3s;
+}
+
+.notification.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.notification.error {
+  background-color: #f44336;
+}
+
+/* Styles pour les filtres */
+.filter-container {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 0;
+  padding: 10px 15px;
+  background-color: #f0f2f5;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.filter-select {
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 20px;
+  background-color: white;
+  font-size: 14px;
+  flex: 1;
+  outline: none;
+}
+
+.filter-button {
+  padding: 8px 15px;
+  background-color: #0084ff;
+  color: white;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.3s;
+}
+
+.filter-button:hover {
+  background-color: #0073e6;
+}
+
+/* Styles pour les indicateurs de statut */
+.status-indicator {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 5px;
+}
+
+.status-indicator.non-attribuer {
+  background-color: #f44336;
+}
+
+.status-indicator.en-cours {
+  background-color: #2196f3;
+}
+
+.status-indicator.resolue {
+  background-color: #4caf50;
+}
+
+/* Styles pour les messages de bienvenue */
+.welcome-message-template {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.welcome-message-form {
+  background-color: #ffffff;
+  padding: 20px;
+  border-radius: 8px;
+  width: 500px;
+  max-width: 90%;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.welcome-message-form h3 {
+  margin-top: 0;
+  margin-bottom: 15px;
+  font-size: 18px;
+  color: #333;
+}
+
+.welcome-message-textarea {
+  width: 100%;
+  min-height: 150px;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  font-family: inherit;
+  font-size: 14px;
+  resize: vertical;
+  outline: none;
+}
+
+.welcome-message-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.welcome-message-button {
+  padding: 8px 15px;
+  background-color: #0084ff;
+  color: white;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.3s;
+}
+
+.welcome-message-button:hover {
+  background-color: #0073e6;
+}
+
+.welcome-message-button.cancel {
+  background-color: #f44336;
+  margin-right: 10px;
+}
+
+.welcome-message-button.cancel:hover {
+  background-color: #d32f2f;
+}
+
+/* Styles pour les catégories de messages */
+.messages-category {
+  padding: 10px 15px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #666;
+  background-color: #f5f5f5;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+/* Styles pour le placeholder du chat */
+.chat-placeholder {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #666;
+  text-align: center;
+  padding: 20px;
+}
+
+.chat-placeholder-icon {
+  font-size: 60px;
+  color: #ccc;
+  margin-bottom: 20px;
+}
+
+.chat-placeholder-text {
+  font-size: 16px;
+  max-width: 400px;
+  line-height: 1.5;
+}
+
+/* Styles pour les réclamations non attribuées */
+.message-item.unassigned {
+  background-color: #fff8e1;
+}
+
+.message-item.unassigned:hover {
+  background-color: #ffecb3;
+}
+
+/* Styles responsifs */
+@media (max-width: 768px) {
+  .filter-container {
+    flex-direction: column;
+  }
+
+  .welcome-message-form {
+    width: 90%;
+  }
+}
+
+/* Styles pour le client */
+.reclamation-select {
+  width: 100%;
+  padding: 10px 15px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  background-color: white;
+  font-size: 15px;
+  margin-bottom: 15px;
+  outline: none;
+}
+
+.reclamation-status {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15px;
+  padding: 0 15px;
+}
+
+.status-label {
+  font-weight: 600;
+  margin-right: 10px;
+}
+
+.status-value {
+  padding: 4px 10px;
+  border-radius: 15px;
+  font-size: 13px;
+}
+
+.status-value.non-attribuer {
+  background-color: #ffebee;
+  color: #d32f2f;
+}
+
+.status-value.en-cours {
+  background-color: #e3f2fd;
+  color: #1976d2;
+}
+
+.status-value.resolue {
+  background-color: #e8f5e9;
+  color: #388e3c;
+}
+
+/* Styles pour les messages du client */
+.message {
+  display: flex;
+  margin-bottom: 20px;
+  max-width: 80%;
+}
+
+.message.sent {
+  margin-left: auto;
+  flex-direction: row-reverse;
+}
+
+.message.received {
+  margin-right: auto;
+}
+
+.message-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  margin: 0 10px;
+}
+
+.message-bubble {
+  padding: 10px 15px;
+  border-radius: 18px;
+  position: relative;
+  max-width: 100%;
+}
+
+.sent .message-bubble {
+  background-color: #dcf8c6;
+  border-top-right-radius: 0;
+}
+
+.received .message-bubble {
+  background-color: #ffffff;
+  border-top-left-radius: 0;
+}
+
+.message-text {
+  font-size: 15px;
+  line-height: 1.4;
+  word-wrap: break-word;
+}
+
+.message-time {
+  font-size: 12px;
+  color: #999;
+  margin-top: 5px;
+  text-align: right;
+}

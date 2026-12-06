@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SRM Oriental - Services</title>
+  <!-- Ajout de la police Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Styles de base */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+      color: #333;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* En-tête */
+    header {
+      background-color: rgba(255, 255, 255, 0.95);
+      padding: 15px 5%;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      transition: all 0.3s ease;
+    }
+
+    header img {
+      height: 70px;
+      transition: height 0.3s ease;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 30px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+      position: relative;
+      padding: 5px 0;
+      transition: color 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #6c63ff;
+    }
+
+    nav ul li a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: 0;
+      left: 0;
+      background-color: #6c63ff;
+      transition: width 0.3s ease;
+    }
+
+    nav ul li a:hover::after {
+      width: 100%;
+    }
+
+    /* Section Hero */
+    .hero {
+      background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);
+      color: #fff;
+      text-align: center;
+      padding: 120px 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="rgba(255,255,255,0.1)" d="M0,192L48,197.3C96,203,192,213,288,229.3C384,245,480,267,576,250.7C672,235,768,181,864,181.3C960,181,1056,235,1152,234.7C1248,235,1344,181,1392,154.7L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
+      background-size: cover;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      opacity: 0;
+      transform: translateY(-30px);
+      animation: fadeInDown 1s ease forwards;
+    }
+
+    .hero p {
+      font-size: 1.25rem;
+      margin: 0 auto;
+      max-width: 600px;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeInUp 1s ease 0.3s forwards;
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Section des services - Style Onglets */
+    .services-container {
+      padding: 80px 5%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 60px;
+      position: relative;
+    }
+
+    .section-title h2 {
+      font-size: 2.5rem;
+      color: #333;
+      display: inline-block;
+      position: relative;
+    }
+
+    .section-title h2::after {
+      content: '';
+      position: absolute;
+      width: 80px;
+      height: 3px;
+      background: linear-gradient(to right, #a18cd1, #fbc2eb);
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    /* Système d'onglets */
+    .tabs-container {
+      margin-top: 40px;
+      display: block;
+    }
+
+    .tabs-nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+
+    .tab-button {
+      padding: 12px 25px;
+      background-color: #f0f0f0;
+      border: none;
+      border-radius: 30px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 1rem;
+      font-weight: 500;
+      color: #555;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tab-button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      z-index: 0;
+    }
+
+    .tab-button span {
+      position: relative;
+      z-index: 1;
+    }
+
+    .tab-button:hover {
+      color: #6c63ff;
+      box-shadow: 0 4px 15px rgba(108, 99, 255, 0.2);
+    }
+
+    .tab-button.active {
+      background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);
+      color: white;
+      box-shadow: 0 4px 15px rgba(108, 99, 255, 0.3);
+    }
+
+    .tab-button.active::before {
+      opacity: 1;
+    }
+
+    .tab-content {
+      display: none;
+      animation: fadeIn 0.5s ease forwards;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* Style du contenu des onglets */
+    .service-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .service-image {
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+      height: 100%;
+      max-height: 400px;
+    }
+
+    .service-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .service-image:hover img {
+      transform: scale(1.05);
+    }
+
+    .service-details {
+      padding: 20px;
+    }
+
+    .service-details h3 {
+      color: #6c63ff;
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+      position: relative;
+      padding-bottom: 15px;
+    }
+
+    .service-details h3::after {
+      content: '';
+      position: absolute;
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(to right, #a18cd1, #fbc2eb);
+      bottom: 0;
+      left: 0;
+    }
+
+    .service-details p {
+      color: #666;
+      font-size: 1rem;
+      line-height: 1.8;
+      margin-bottom: 25px;
+    }
+
+    .service-features {
+      margin-top: 20px;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+
+    .feature-icon {
+      width: 30px;
+      height: 30px;
+      background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 15px;
+      flex-shrink: 0;
+    }
+
+    .feature-icon::before {
+      content: '✓';
+      color: white;
+      font-size: 0.8rem;
+      font-weight: bold;
+    }
+
+    .feature-text {
+      font-size: 0.95rem;
+      color: #555;
+    }
+
+    /* Accordéon pour mobile */
+    .accordion {
+      display: none;
+      margin-top: 40px;
+    }
+
+    .accordion-item {
+      margin-bottom: 15px;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      background-color: white;
+    }
+
+    .accordion-header {
+      padding: 20px;
+      background-color: white;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background-color 0.3s ease;
+    }
+
+    .accordion-header:hover {
+      background-color: #f9f9f9;
+    }
+
+    .accordion-header h3 {
+      font-size: 1.2rem;
+      color: #6c63ff;
+      margin: 0;
+    }
+
+    .accordion-icon {
+      width: 20px;
+      height: 20px;
+      position: relative;
+      transition: transform 0.3s ease;
+    }
+
+    .accordion-icon::before,
+    .accordion-icon::after {
+      content: '';
+      position: absolute;
+      background-color: #6c63ff;
+      top: 50%;
+      left: 0;
+      transform: translateY(-50%);
+    }
+
+    .accordion-icon::before {
+      width: 100%;
+      height: 2px;
+    }
+
+    .accordion-icon::after {
+      width: 2px;
+      height: 100%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      transition: opacity 0.3s ease;
+    }
+
+    .accordion-item.active .accordion-icon::after {
+      opacity: 0;
+    }
+
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s ease;
+    }
+
+    .accordion-item.active .accordion-content {
+      max-height: 1000px;
+    }
+
+    .accordion-body {
+      padding: 0 20px 20px;
+    }
+
+    .accordion-image {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+
+    /* Pied de page */
+    footer {
+      background: linear-gradient(135deg, #6c63ff 0%, #a18cd1 100%);
+      color: #fff;
+      text-align: center;
+      padding: 30px 20px;
+      position: relative;
+    }
+
+    footer::before {
+      content: '';
+      position: absolute;
+      top: -50px;
+      left: 0;
+      width: 100%;
+      height: 50px;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 100"><path fill="%236c63ff" d="M0,64L80,69.3C160,75,320,85,480,80C640,75,800,53,960,48C1120,43,1280,53,1360,58.7L1440,64L1440,100L1360,100C1280,100,1120,100,960,100C800,100,640,100,480,100C320,100,160,100,80,100L0,100Z"></path></svg>') no-repeat;
+      background-size: cover;
+    }
+
+    footer p {
+      font-size: 0.9rem;
+      margin: 0;
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .service-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .service-image {
+        max-height: 300px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      nav ul {
+        gap: 15px;
+      }
+
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+
+      .hero p {
+        font-size: 1rem;
+      }
+
+      .tabs-container {
+        display: none;
+      }
+
+      .accordion {
+        display: block;
+      }
+
+      .section-title h2 {
+        font-size: 2rem;
+      }
+    }
+
+    @media (max-width: 576px) {
+      header {
+        flex-direction: column;
+        padding: 15px;
+      }
+
+      nav ul {
+        margin-top: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .hero {
+        padding: 80px 20px;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- En-tête -->
+  <header id="header">
+    <a href="index.html">
+      <img src="image/logo.png" alt="Logo SRM Oriental">
+    </a>
+    <nav>
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="login.php">Connexion</a></li>
+        <li><a href="register.php">Inscription</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Section Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Nos Services</h1>
+      <p>Découvrez les solutions innovantes que nous proposons pour améliorer votre quotidien et contribuer à un avenir durable.</p>
+    </div>
+  </section>
+
+  <!-- Section des services - Version Onglets -->
+  <section class="services-container">
+    <div class="section-title">
+      <h2>Nos Solutions</h2>
+    </div>
+    
+    <!-- Système d'onglets pour desktop -->
+    <div class="tabs-container">
+      <div class="tabs-nav">
+        <button class="tab-button active" data-tab="tab1"><span>Électricité</span></button>
+        <button class="tab-button" data-tab="tab2"><span>Eau Potable</span></button>
+        <button class="tab-button" data-tab="tab3"><span>Assainissement</span></button>
+        <button class="tab-button" data-tab="tab4"><span>Énergie Solaire</span></button>
+        <button class="tab-button" data-tab="tab5"><span>Énergie Éolienne</span></button>
+        <button class="tab-button" data-tab="tab6"><span>Solutions PV</span></button>
+      </div>
+      
+      <div class="tab-content active" id="tab1">
+        <div class="service-grid">
+          <div class="service-image">
+            <img src="image/elec.jpg" alt="Distribution de l'électricité">
+          </div>
+          <div class="service-details">
+            <h3>Distribution de l'électricité</h3>
+            <p>La Société Régionale Multiservices l'Oriental (SRM ORI) garantit un approvisionnement en électricité fiable et performant pour toute la région. Avec une puissance installée de 1 291 MVA, 28 postes sources 60/22 KVA, un réseau de 30 975 km en basse tension et 9 862 km en moyenne tension, elle dessert près de 869 000 clients.</p>
+            <p>SRM ORI s'engage à fournir un service continu et sécurisé, contribuant ainsi au développement économique et social de la région et à l'amélioration de la qualité de ses préstations présentées à sa clientèle.</p>
+            <div class="service-features">
+              <div class="feature-item">
+                <div class="feature-icon"></div>
+                <div class="feature-text">Puissance installée de 1 291 MVA</div>
+              </div>
+              <div class="feature-item">
+                <div class="feature-icon"></div>
+                <div class="feature-text">28 postes sources 60/22 KVA</div>
+              </div>
+              <div class="feature-item">
+                <div class="feature-icon"></div>
+                <div class="feature-text">Réseau de 30 975 km en basse tension</div>
+              </div>
+              <div class="feature-item">
+                <div class="feature-icon"></div>
+                <div class="feature-text">Réseau de 9 862 km en moyenne tension</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="tab-content" id="tab2">
+        <div class="service-grid">
+          <div class="service-image">
+            <img src="image/eau.jpg" alt="Distribution de l'Eau Potable">
+          </div>
+          <div class="service-details">
+            <h3>Distribution de l'Eau Potable</h3>
+            <p>La Société Régionale Multiservices de l'Oriental (SRM ORI) assure l'approvisionnement en eau potable de la région grâce à un réseau étendu et performant. Dotée de 385 réservoirs et 221 stations de pompage, d'une capacité de réserve de 280 800 m³ et d'un réseau de 15 211 km, la SRM dessert environ 603 000 clients.</p>
+            <p>La gestion efficace et durable de ces ressources reste notre priorité, contribuant à un service de qualité pour un cadre de vie sain et sécurisé pour tous.</p>
+            <div class="service-features">
+              <div class="feature-item">
+                <div class="feature-icon"></div>
+                <div class="feature-text">385 réservoirs d'eau</div>
+              </div>
+              <div class="feature-item">
+                <div class="feature-icon"></div>
+                <div class="feature-text">221 stations de pompage</div>
+              </div>
+              <div class="feature-item">
+                <div class="feature-icon"></div>
+                <div class="feature-text">Capacité de réserve de 280 800 m³</div>
+              </div>
+              <div class="feature-item">
+                <div class="feature-icon"></div>
+                <div class="feature-text">Réseau de 15 211 km</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="tab-content" id="tab3">
+        <div class="service-grid">
+          <div class="service-image">
+            <img src="image/oop.jpg" alt="Gestion de l'assainissement liquide">
+          </div>
+          <div class="service-details">
+            <h3>Gestion de l'assainissement liquide</h3>
+            <p>La Société Régionale Multiservices de l'Oriental (SRM ORI) assure le traitement et l'évacuation des eaux usées de manière durable afin de préserver les ressources en eau de la région. Dotée de 25 stations d'épuration, et 70 stations de relevage, elle opère un réseau de 4 859 km pour la collecte des eaux usées.</p>
+            <p>La SRM contribue activement à un environnement plus sain et à une gestion durable des ressources naturelles.</p>
+            <div class="service-features">
+              <div class="feature-item">
+                <div class="feature-icon"></div>
+                <div class="feature-text">25 stations d'épuration</div>
+              </div>
+              <div class="feature-item">
+                <div class="feature-icon"></div>
+                <div class="feature-text">70 stations de relevage</div>
+              </div>
+              <div class="feature-item">
+                <div class="feature-icon"></div>
+                <div class="feature-text">Réseau de 4 859 km pour la collecte des eaux usées</div>
+              </div>
+              <div class="feature-item">
+                <div class="feature-icon"></div>
+                <div class="feature-text">Traitement écologique des eaux usées</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="tab-content" id="tab4">
+        <div class="service-grid">
+          <div class="service-image">
+            <img src="image/energypanels.jpg" alt="Panneaux Énergétiques">
+          </div>
+          <div class="service-details">
+            <h3>Panneaux Énergétiques</h3>
+            <p>SRM ORI fournit des solutions de panneaux solaires pour produire de l'énergie propre et renouvelable. Ces installations permettent de réduire la dépendance aux sources d'énergie classiques, tout en offrant une solution efficace pour les foyers et les entreprises souhaitant opter pour une énergie durable.</p>
+            <div class="service-features">
+              <div class="feature-item">
+                <div class="feature-icon"></div>
+                <div class="feature-text">Énergie propre et renouvelable</div>
+              </div>
+              <div class="feature-item">
+                <div class="feature-icon"></div>
+                <div class="feature-text">Réduction de la dépendance énergétique</div>
+              </div>
+              <div class="feature-item">
+                <div class="feature-icon"></div>
+                <div class="feature-text">Solutions adaptées aux particuliers et entreprises</div>
+              </div>
+              <div class="feature-item">
+                <div class="feature-icon"></div>
+                <div class="feature-text">Installation et maintenance professionnelles</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="tab-content" id="tab5">
+        <div class="service-grid">
+          <div class="service-image">
+            <img src="image/windd.jpg" alt="Générateurs Éoliens">
+          </div>
+          <div class="service-details">
+            <h3>Générateurs Éoliens</h3>
+            <p>Les générateurs éoliens proposés par SRM ORI permettent de capter l'énergie du vent pour produire de l'électricité. Cette technologie est idéale pour les zones ayant un bon potentiel éolien, contribuant ainsi à un approvisionnement énergétique renouvelable et à la réduction des émissions de carbone.</p>
+            <div class="service-features">
+              <div class="feature-item">
+                <div class="feature-icon"></div>
+                <div class="feature-text">Production d'électricité à partir de l'énergie éolienne</div>
+              </div>
+              <div class="feature-item">
+                <div class="feature-icon"></div>
+                <div class="feature-text">Solution idéale pour les zones à fort potentiel éolien</div>
+              </div>
+              <div class="feature-item">
+                <div class="feature-icon"></div>
+                <div class="feature-text">Réduction des émissions de carbone</div>
+              </div>
+              <div class="feature-item">
+                <div class="feature-icon"></div>
+                <div class="feature-text">Technologie durable et écologique</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="tab-content" id="tab6">
+        <div class="service-grid">
+          <div class="service-image">
+            <img src="image/energyservice.jpg" alt="Systèmes PV Solaires">
+          </div>
+          <div class="service-details">
+            <h3>Systèmes PV Solaires</h3>
+            <p>Les systèmes photovoltaïques (PV) de SRM ORI convertissent l'énergie solaire en électricité. Ces systèmes sont adaptés pour les particuliers et les entreprises, permettant une production d'énergie locale, une réduction des coûts énergétiques et une réduction de l'empreinte carbone.</p>
+            <p>SRM ORI offre également une solution de Solaire en tant que Service, permettant aux clients de bénéficier des avantages de l'énergie solaire sans investissement initial.</p>
+            <div class="service-features">
+              <div class="feature-item">
+                <div class="feature-icon"></div>
+                <div class="feature-text">Conversion de l'énergie solaire en électricité</div>
+              </div>
+              <div class="feature-item">
+                <div class="feature-icon"></div>
+                <div class="feature-text">Production d'énergie locale</div>
+              </div>
+              <div class="feature-item">
+                <div class="feature-icon"></div>
+                <div class="feature-text">Réduction des coûts énergétiques</div>
+              </div>
+              <div class="feature-item">
+                <div class="feature-icon"></div>
+                <div class="feature-text">Option d'abonnement sans investissement initial</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Accordéon pour mobile -->
+    <div class="accordion">
+      <div class="accordion-item">
+        <div class="accordion-header">
+          <h3>Distribution de l'électricité</h3>
+          <div class="accordion-icon"></div>
+        </div>
+        <div class="accordion-content">
+          <div class="accordion-body">
+            <img src="image/elec.jpg" alt="Distribution de l'électricité" class="accordion-image">
+            <p>La Société Régionale Multiservices l'Oriental (SRM ORI) garantit un approvisionnement en électricité fiable et performant pour toute la région. Avec une puissance installée de 1 291 MVA, 28 postes sources 60/22 KVA, un réseau de 30 975 km en basse tension et 9 862 km en moyenne tension, elle dessert près de 869 000 clients.</p>
+            <div class="service-features">
+              <div class="feature-item">
+                <div class="feature-icon"></div>
+                <div class="feature-text">Puissance installée de 1 291 MVA</div>
+              </div>
+              <div class="feature-item">
+                <div class="feature-icon"></div>
+                <div class="feature-text">28 postes sources 60/22 KVA</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="accordion-item">
+        <div class="accordion-header">
+          <h3>Distribution de l'Eau Potable</h3>
+          <div class="accordion-icon"></div>
+        </div>
+        <div class="accordion-content">
+          <div class="accordion-body">
+            <img src="image/eau.jpg" alt="Distribution de l'Eau Potable" class="accordion-image">
+            <p>La Société Régionale Multiservices de l'Oriental (SRM ORI) assure l'approvisionnement en eau potable de la région grâce à un réseau étendu et performant. Dotée de 385 réservoirs et 221 stations de pompage, d'une capacité de réserve de 280 800 m³ et d'un réseau de 15 211 km, la SRM dessert environ 603 000 clients.</p>
+            <div class="service-features">
+              <div class="feature-item">
+                <div class="feature-icon"></div>
+                <div class="feature-text">385 réservoirs d'eau</div>
+              </div>
+              <div class="feature-item">
+                <div class="feature-icon"></div>
+                <div class="feature-text">221 stations de pompage</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="accordion-item">
+        <div class="accordion-header">
+          <h3>Gestion de l'assainissement liquide</h3>
+          <div class="accordion-icon"></div>
+        </div>
+        <div class="accordion-content">
+          <div class="accordion-body">
+            <img src="image/oop.jpg" alt="Gestion de l'assainissement liquide" class="accordion-image">
+            <p>La Société Régionale Multiservices de l'Oriental (SRM ORI) assure le traitement et l'évacuation des eaux usées de manière durable afin de préserver les ressources en eau de la région. Dotée de 25 stations d'épuration, et 70 stations de relevage, elle opère un réseau de 4 859 km pour la collecte des eaux usées.</p>
+            <div class="service-features">
+              <div class="feature-item">
+                <div class="feature-icon"></div>
+                <div class="feature-text">25 stations d'épuration</div>
+              </div>
+              <div class="feature-item">
+                <div class="feature-icon"></div>
+                <div class="feature-text">70 stations de relevage</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="accordion-item">
+        <div class="accordion-header">
+          <h3>Panneaux Énergétiques</h3>
+          <div class="accordion-icon"></div>
+        </div>
+        <div class="accordion-content">
+          <div class="accordion-body">
+            <img src="image/energypanels.jpg" alt="Panneaux Énergétiques" class="accordion-image">
+            <p>SRM ORI fournit des solutions de panneaux solaires pour produire de l'énergie propre et renouvelable. Ces installations permettent de réduire la dépendance aux sources d'énergie classiques, tout en offrant une solution efficace pour les foyers et les entreprises souhaitant opter pour une énergie durable.</p>
+            <div class="service-features">
+              <div class="feature-item">
+                <div class="feature-icon"></div>
+                <div class="feature-text">Énergie propre et renouvelable</div>
+              </div>
+              <div class="feature-item">
+                <div class="feature-icon"></div>
+                <div class="feature-text">Réduction de la dépendance énergétique</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="accordion-item">
+        <div class="accordion-header">
+          <h3>Générateurs Éoliens</h3>
+          <div class="accordion-icon"></div>
+        </div>
+        <div class="accordion-content">
+          <div class="accordion-body">
+            <img src="image/windd.jpg" alt="Générateurs Éoliens" class="accordion-image">
+            <p>Les générateurs éoliens proposés par SRM ORI permettent de capter l'énergie du vent pour produire de l'électricité. Cette technologie est idéale pour les zones ayant un bon potentiel éolien, contribuant ainsi à un approvisionnement énergétique renouvelable et à la réduction des émissions de carbone.</p>
+            <div class="service-features">
+              <div class="feature-item">
+                <div class="feature-icon"></div>
+                <div class="feature-text">Production d'électricité à partir de l'énergie éolienne</div>
+              </div>
+              <div class="feature-item">
+                <div class="feature-icon"></div>
+                <div class="feature-text">Solution idéale pour les zones à fort potentiel éolien</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="accordion-item">
+        <div class="accordion-header">
+          <h3>Systèmes PV Solaires</h3>
+          <div class="accordion-icon"></div>
+        </div>
+        <div class="accordion-content">
+          <div class="accordion-body">
+            <img src="image/energyservice.jpg" alt="Systèmes PV Solaires" class="accordion-image">
+            <p>Les systèmes photovoltaïques (PV) de SRM ORI convertissent l'énergie solaire en électricité. Ces systèmes sont adaptés pour les particuliers et les entreprises, permettant une production d'énergie locale, une réduction des coûts énergétiques et une réduction de l'empreinte carbone.</p>
+            <div class="service-features">
+              <div class="feature-item">
+                <div class="feature-icon"></div>
+                <div class="feature-text">Conversion de l'énergie solaire en électricité</div>
+              </div>
+              <div class="feature-item">
+                <div class="feature-icon"></div>
+                <div class="feature-text">Production d'énergie locale</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 SRM Oriental. Tous droits réservés.</p>
+  </footer>
+
+  <script>
+    // Gestion des onglets
+    document.addEventListener('DOMContentLoaded', function() {
+      const tabButtons = document.querySelectorAll('.tab-button');
+      const tabContents = document.querySelectorAll('.tab-content');
+      
+      tabButtons.forEach(button => {
+        button.addEventListener('click', () => {
+          // Retirer la classe active de tous les boutons et contenus
+          tabButtons.forEach(btn => btn.classList.remove('active'));
+          tabContents.forEach(content => content.classList.remove('active'));
+          
+          // Ajouter la classe active au bouton cliqué
+          button.classList.add('active');
+          
+          // Afficher le contenu correspondant
+          const tabId = button.getAttribute('data-tab');
+          document.getElementById(tabId).classList.add('active');
+        });
+      });
+      
+      // Gestion de l'accordéon
+      const accordionHeaders = document.querySelectorAll('.accordion-header');
+      
+      accordionHeaders.forEach(header => {
+        header.addEventListener('click', () => {
+          const accordionItem = header.parentElement;
+          const isActive = accordionItem.classList.contains('active');
+          
+          // Fermer tous les accordéons
+          document.querySelectorAll('.accordion-item').forEach(item => {
+            item.classList.remove('active');
+          });
+          
+          // Si l'élément n'était pas actif, l'ouvrir
+          if (!isActive) {
+            accordionItem.classList.add('active');
+          }
+        });
+      });
+      
+      // Ouvrir le premier élément de l'accordéon par défaut
+      document.querySelector('.accordion-item').classList.add('active');
+    });
+  </script>
+</body>
+</html>

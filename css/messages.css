@@ -1,0 +1,749 @@
+  /* Messages page specific styles */
+  .messages-container {
+    display: flex;
+    height: calc(100vh - var(--header-height));
+    background-color: #f0f2f5;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* Sidebar styles */
+.messages-sidebar {
+    width: 350px;
+    background-color: #ffffff;
+    border-right: 1px solid #e0e0e0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.messages-sidebar-header {
+    padding: 15px;
+    background-color: #f0f2f5;
+    border-bottom: 1px solid #e0e0e0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.messages-sidebar-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #333;
+}
+
+.messages-search {
+    padding: 10px 15px;
+    background-color: #f0f2f5;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.messages-search-input {
+    width: 100%;
+    padding: 8px 15px;
+    border-radius: 20px;
+    border: none;
+    background-color: #ffffff;
+    font-size: 14px;
+    outline: none;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.messages-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0;
+}
+
+.message-item {
+    display: flex;
+    padding: 12px 15px;
+    border-bottom: 1px solid #f0f0f0;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    text-decoration: none;
+    color: inherit;
+    position: relative;
+}
+
+.message-item:hover {
+    background-color: #f5f5f5;
+}
+
+.message-item.active {
+    background-color: #e6f7ff;
+    border-left: 3px solid #0084ff;
+}
+
+.message-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    margin-right: 15px;
+    object-fit: cover;
+}
+
+.message-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.message-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+}
+
+.message-name {
+    font-weight: 600;
+    font-size: 16px;
+    color: #333;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.message-time {
+    font-size: 12px;
+    color: #999;
+    white-space: nowrap;
+}
+
+.message-preview {
+    font-size: 14px;
+    color: #666;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 220px;
+}
+
+.needs-response {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 12px;
+    height: 12px;
+    background-color: #ff3b30;
+    border-radius: 50%;
+}
+
+/* Chat area styles */
+.chat-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background-color: #efeae2;
+    background-image: url('https://img.freepik.com/premium-vector/mail-message-pattern-design_260839-465.jpg');
+    background-size: 30%;
+}
+
+.chat-header {
+    padding: 15px;
+    background-color: #f0f2f5;
+    border-bottom: 1px solid #e0e0e0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.chat-user-info {
+    display: flex;
+    align-items: center;
+}
+
+.chat-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin-right: 15px;
+    object-fit: cover;
+}
+
+.chat-user-name {
+    font-weight: 600;
+    font-size: 16px;
+    color: #333;
+}
+
+.chat-user-status {
+    font-size: 13px;
+    color: #666;
+}
+
+.chat-actions {
+    display: flex;
+    gap: 15px;
+}
+
+.chat-action-btn {
+    background: none;
+    border: none;
+    color: #666;
+    font-size: 18px;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.chat-action-btn:hover {
+    color: #0084ff;
+}
+
+.chat-messages {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-message {
+    max-width: 65%;
+    margin-bottom: 15px;
+    padding: 10px 15px;
+    border-radius: 8px;
+    position: relative;
+    word-wrap: break-word;
+}
+
+.message-received {
+    align-self: flex-start;
+    background-color: #ffffff;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    border-top-left-radius: 0;
+}
+
+.message-sent {
+    align-self: flex-end;
+    background-color: #dcf8c6;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    border-top-right-radius: 0;
+}
+
+.message-content {
+    font-size: 15px;
+    line-height: 1.4;
+    color: #333;
+}
+
+.message-meta {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 5px;
+    font-size: 11px;
+    color: #999;
+}
+
+.message-time-chat {
+    margin-right: 5px;
+}
+
+.chat-input-area {
+    padding: 15px;
+    background-color: #f0f2f5;
+    border-top: 1px solid #e0e0e0;
+    display: flex;
+    align-items: center;
+}
+
+.chat-input {
+    flex: 1;
+    padding: 10px 15px;
+    border-radius: 20px;
+    border: none;
+    background-color: #ffffff;
+    font-size: 15px;
+    outline: none;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    margin-right: 10px;
+}
+
+.chat-send-btn {
+    background-color: #0084ff;
+    color: white;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.chat-send-btn:hover {
+    background-color: #0073e6;
+}
+
+.chat-send-btn i {
+    font-size: 18px;
+}
+
+.empty-chat {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #666;
+    text-align: center;
+    padding: 20px;
+}
+
+.empty-chat-icon {
+    font-size: 60px;
+    color: #ccc;
+    margin-bottom: 20px;
+}
+
+.empty-chat-title {
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.empty-chat-text {
+    font-size: 16px;
+    max-width: 400px;
+    line-height: 1.5;
+}
+
+.reclamation-info {
+    background-color: rgba(255, 255, 255, 0.9);
+    padding: 15px;
+    margin: 0 20px 15px;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.reclamation-title {
+    font-weight: 600;
+    font-size: 16px;
+    margin-bottom: 5px;
+    color: #333;
+}
+
+.reclamation-details {
+    font-size: 14px;
+    color: #666;
+}
+
+.reclamation-date {
+    font-style: italic;
+    color: #888;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.resolve-btn {
+    background-color: #00c853;
+    color: white;
+    border: none;
+    padding: 5px 15px;
+    border-radius: 15px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.resolve-btn:hover {
+    background-color: #00a844;
+}
+
+.resolve-btn:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+/* Responsive styles */
+@media (max-width: 992px) {
+    .messages-container {
+        flex-direction: column;
+        height: auto;
+    }
+    
+    .messages-sidebar {
+        width: 100%;
+        max-height: 300px;
+    }
+    
+    .chat-area {
+        height: 500px;
+    }
+}
+
+@media (max-width: 768px) {
+    .message-item {
+        padding: 10px;
+    }
+    
+    .message-avatar {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .chat-message {
+        max-width: 80%;
+    }
+}
+
+/* Loading spinner */
+.loading-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(255, 255, 255, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    display: none;
+}
+
+.chat-spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid #0084ff;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* System message */
+.system-message {
+    text-align: center;
+    padding: 8px 15px;
+    margin: 10px 0;
+    background-color: rgba(0, 0, 0, 0.05);
+    border-radius: 8px;
+    font-size: 13px;
+    color: #666;
+    align-self: center;
+    max-width: 80%;
+}
+
+/* Load more messages button */
+.load-more-container {
+    text-align: center;
+    padding: 10px 0;
+}
+
+.load-more-btn {
+    background-color: #f0f2f5;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 15px;
+    font-size: 13px;
+    color: #666;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.load-more-btn:hover {
+    background-color: #e0e0e0;
+}
+
+/* Send first message button */
+.send-first-message-container {
+    text-align: center;
+    padding: 20px;
+    background-color: rgba(255, 255, 255, 0.9);
+    margin: 20px;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.send-first-message-btn {
+    background-color: #0084ff;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.send-first-message-btn:hover {
+    background-color: #0073e6;
+}
+
+.send-first-message-text {
+    margin-bottom: 15px;
+    color: #666;
+    font-size: 15px;
+}
+.content{
+    
+margin-top: var(--header-height);
+
+transition: all var(--transition-speed);
+
+}
+.footeer{
+    position: static;
+bottom: 0;
+right: 0;
+left: var(--sidebar-collapsed-width);
+height: var(--footer-height);
+background-color: white;
+box-shadow: 0 -1px 3px rgba(0,0,0,0.1);
+display: flex;
+align-items: center;
+justify-content: space-between;
+padding: 0 1.5rem;
+
+transition: left var(--transition-speed);
+}
+ /* Styles pour les fichiers dans les messages */
+ .message-file {
+    margin-top: 10px;
+    max-width: 100%;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.message-file-image {
+    max-width: 200px;
+    max-height: 200px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.message-file-audio {
+    width: 100%;
+    max-width: 250px;
+}
+
+.message-file-video {
+    max-width: 250px;
+    max-height: 200px;
+    border-radius: 8px;
+}
+
+.message-file-document {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    background-color: rgba(0, 0, 0, 0.05);
+    border-radius: 8px;
+    margin-top: 5px;
+}
+
+.message-file-document i {
+    font-size: 24px;
+    color: var(--primary);
+}
+
+.message-file-document-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.message-file-document-name {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.message-file-document-size {
+    font-size: 12px;
+    color: var(--text-light);
+}
+
+.message-file-document-download {
+    margin-left: auto;
+    color: var(--primary);
+    cursor: pointer;
+}
+
+/* Modal pour l'aperçu des fichiers */
+.file-preview-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+}
+
+.file-preview-content {
+    position: relative;
+    max-width: 90%;
+    max-height: 90%;
+}
+
+.file-preview-close {
+    position: absolute;
+    top: -40px;
+    right: 0;
+    color: white;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.file-preview-image {
+    max-width: 100%;
+    max-height: 80vh;
+    border-radius: 8px;
+}
+
+/* Styles pour l'enregistrement audio */
+.audio-recorder {
+    display: none;
+    padding: 10px;
+    background-color: var(--light-bg);
+    border-radius: 25px;
+    margin-top: 10px;
+    align-items: center;
+    gap: 10px;
+}
+
+.audio-recorder-timer {
+    font-size: 14px;
+    color: var(--text-medium);
+    min-width: 60px;
+}
+
+.audio-recorder-visualizer {
+    flex: 1;
+    height: 30px;
+    background-color: var(--white);
+    border-radius: 15px;
+    overflow: hidden;
+    position: relative;
+}
+
+.audio-recorder-visualizer-bar {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+    transform-origin: left;
+    transform: scaleX(0);
+    transition: transform 0.1s ease;
+}
+
+.audio-recorder-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.audio-recorder-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+}
+
+.audio-recorder-btn.stop {
+    background-color: var(--danger);
+    color: var(--white);
+}
+
+.audio-recorder-btn.cancel {
+    background-color: var(--text-light);
+    color: var(--white);
+}
+
+/* File upload progress */
+.file-upload-progress {
+    display: none;
+    width: 100%;
+    height: 4px;
+    background-color: var(--light-bg);
+    border-radius: 2px;
+    margin-top: 5px;
+    overflow: hidden;
+}
+
+.file-upload-progress-bar {
+    height: 100%;
+    background-color: var(--primary);
+    width: 0%;
+    transition: width 0.3s ease;
+}
+
+/* File input hidden */
+.file-input {
+    display: none;
+}
+
+/* Ajout de boutons d'action pour les fichiers */
+.chat-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.chat-action-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--light-bg);
+    border: 1px solid var(--border-color);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1.2rem;
+    color: var(--text-medium);
+}
+
+.chat-action-btn:hover {
+    background-color: var(--primary);
+    color: var(--white);
+    border-color: var(--primary);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .message-file-image,
+    .message-file-video {
+        max-width: 150px;
+        max-height: 150px;
+    }
+}
+
+/* Ajoutez ces styles CSS dans la section <style> pour améliorer l'affichage des vidéos */
+.video-fallback-link {
+    display: inline-block;
+    margin-top: 5px;
+    color: var(--primary);
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.video-fallback-link:hover {
+    text-decoration: underline;
+}
+
+.message-file-video {
+    max-width: 250px;
+    max-height: 200px;
+    border-radius: 8px;
+    background-color: #000;
+}
